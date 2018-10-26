@@ -3,6 +3,6 @@ Contents:
 - [[Overview]]
 - [[Terminology]]
 - [[REST API]]
-- [[For Developers]]
+- [[Developer's Guide]]
   - [[Setups Local Frugalos Cluster]]
   - [[Generating REST API Documents]]
