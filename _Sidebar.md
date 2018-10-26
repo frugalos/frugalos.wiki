@@ -3,3 +3,5 @@ Contents:
 - [[Overview]]
 - [[Terminology]]
 - [[REST API]]
+- [[For Developers]]
+  - [[Setups Local Frugalos Cluster]]
