@@ -5,3 +5,4 @@ Contents:
 - [[REST API]]
 - [[For Developers]]
   - [[Setups Local Frugalos Cluster]]
+  - [[Generating REST API Documents]]
