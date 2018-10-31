@@ -7,3 +7,5 @@ Contents:
   - [[Setups Local Frugalos Cluster]]
   - [[Generating REST API Documents]]
   - [[Publish to Docker Hub]]
+- [[Internal Specifications]]
+  - [[Naming Conventions of Lumpids]]
