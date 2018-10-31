@@ -8,4 +8,4 @@ Contents:
   - [[Generating REST API Documents]]
   - [[Publish to Docker Hub]]
 - [[Internal Specifications]]
-  - [[Naming Conventions of Lumpids]]
+  - [[Naming Conventions of LumpIds]]
