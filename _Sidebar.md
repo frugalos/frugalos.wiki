@@ -6,6 +6,7 @@ Contents:
 - [[Developer's Guide]]
   - [[Setups Local Frugalos Cluster]]
   - [[Generating REST API Documents]]
+  - [[Publish a new release]]
   - [[Publish to Docker Hub]]
 - [[Internal Specifications]]
   - [[Naming Rules of LumpIds]]
