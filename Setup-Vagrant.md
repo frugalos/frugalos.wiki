@@ -11,7 +11,7 @@ Run:
 cp Vagrantfile.example Vagrantfile
 ```
 
-You don't have to edit `Vagrantfile`.
+Edit `Vagrantfile` if you want to customize your VM. Normally you don't have to edit `Vagrantfile`.
 
 
 ## Launch a new VM
