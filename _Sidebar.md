@@ -5,6 +5,7 @@ Contents:
 - [[REST API]]
 - [[Developer's Guide]]
   - [[Setups Local Frugalos Cluster]]
+  - [[Setups Vagrant]]
   - [[Generating REST API Documents]]
   - [[Publish a new release]]
   - [[Publish to Docker Hub]]
