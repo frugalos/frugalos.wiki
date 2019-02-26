@@ -31,47 +31,47 @@ For convenience, we introduces some custome types not defined in the YAML specif
 
 ### A list of configuration values
 
-#### `data_dir`(str)
+#### `frugalos.data_dir`(str)
     
 The path to a directory into where all FrugalOS system data are stored.
 
-#### `log_file`(str)
+#### `frugalos.log_file`(str)
 
 The path to a log file.
 
-#### `loglevel`(str)
+#### `frugalos.loglevel`(str)
 
 One of `debug`, `info`, `warning`, `critical` and `error`.
 
-#### `max_concurrent_logs`(int):
+#### `frugalos.max_concurrent_logs`(int):
 
 The max size of a queue used in `slog`. See `slog` for more details.
 
-#### `daemon.executor_threads`(int)
+#### `frugalos.daemon.executor_threads`(int)
 
 The total number of threads used in FrugalOS.
 
-#### `daemon.sampling_rate`(float)
+#### `frugalos.daemon.sampling_rate`(float)
 
 The rate of sampling jaeger. For example, `0.1` means 10% of all metrics. 
 
-#### `http_server.bind_addr`(str)
+#### `frugalos.http_server.bind_addr`(str)
 
 The bind address for a HTTP server.
 
-#### `rpc_server.bind_addr`(str)
+#### `frugalos.rpc_server.bind_addr`(str)
 
 The bind address for a RPC server.
 
-#### `rpc_server.tcp_connect_timeout`(duration)
+#### `frugalos.rpc_server.tcp_connect_timeout`(duration)
 
 How long to wait on connecting to a peer before aborting the attempt.
 
-#### `rpc_server.tcp_write_timeout`(duration)
+#### `frugalos.rpc_server.tcp_write_timeout`(duration)
 
 How long to wait on writing data to a peer before aborting the attempt.
 
-#### `segment.mds_client.put_content_timeout`(int)
+#### `frugalos.segment.mds_client.put_content_timeout`(int)
 
 TBD
 
@@ -79,24 +79,25 @@ TBD
 
 ```yaml
 ---
-data_dir: ""
-log_file: ~
-loglevel: info
-max_concurrent_logs: 4096
-daemon:
-  executor_threads: 12
-  sampling_rate: 0.001
-http_server:
-  bind_addr: "0.0.0.0:3000"
-rpc_server:
-  bind_addr: "127.0.0.1:14278"
-  tcp_connect_timeout:
-    secs: 5
-    nanos: 0
-  tcp_write_timeout:
-    secs: 5
-    nanos: 0
-segment:
-  mds_client:
-    put_content_timeout: 60
+frugalos:
+  data_dir: ""
+  log_file: ~
+  loglevel: critical
+  max_concurrent_logs: 30
+  daemon:
+    executor_threads: 3
+    sampling_rate: 0.1
+  http_server:
+    bind_addr: "127.0.0.1:2222"
+  rpc_server:
+    bind_addr: "127.0.0.1:3333"
+    tcp_connect_timeout:
+      secs: 8
+      nanos: 0
+    tcp_write_timeout:
+      secs: 10
+      nanos: 0
+  segment:
+    mds_client:
+      put_content_timeout: 32
 ```
