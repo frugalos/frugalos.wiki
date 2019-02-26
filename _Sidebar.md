@@ -2,6 +2,7 @@ Contents:
 - [[Frugalos Wiki|Home]]
 - [[Overview]]
 - [[Terminology]]
+- [[Configuration]]
 - [[REST API]]
 - [[Developer's Guide]]
   - [[Setups Local Frugalos Cluster]]
