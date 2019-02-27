@@ -91,6 +91,9 @@ frugalos:
   daemon:
     executor_threads: 3
     sampling_rate: 0.1
+    stop_waiting_time:
+      secs: 5
+      nanos: 0
   http_server:
     bind_addr: "127.0.0.1:2222"
   rpc_server:
