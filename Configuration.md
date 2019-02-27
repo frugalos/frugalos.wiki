@@ -25,7 +25,7 @@ The symbol `.` between strings means that keys are nested. See https://yaml.org/
 
 For convenience, we introduces some custome types not defined in the YAML specification.
 
-* `duration`(map)
+* `duration`(map) - a span of time.
     * `secs`(int) seconds part of a duration
     * `nanos`(int) nanoseconds part of a duration
 
