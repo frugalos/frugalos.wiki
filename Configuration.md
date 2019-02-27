@@ -43,7 +43,7 @@ The path to a log file.
 
 One of `debug`, `info`, `warning`, `critical` and `error`.
 
-#### `frugalos.max_concurrent_logs`(int):
+#### `frugalos.max_concurrent_logs`(int)
 
 The max size of a queue used in `slog`. See `slog` for more details.
 
@@ -54,6 +54,10 @@ The total number of threads used in FrugalOS.
 #### `frugalos.daemon.sampling_rate`(float)
 
 The rate of sampling jaeger. For example, `0.1` means 10% of all metrics. 
+
+#### `frugalos.daemon.stop_waiting_time`(duration)
+
+How long to wait after receiving a stop request.
 
 #### `frugalos.http_server.bind_addr`(str)
 
