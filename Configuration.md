@@ -1,3 +1,4 @@
+
 ## Overview
 
 FrugalOS is configured by two ways below:
@@ -5,6 +6,11 @@ FrugalOS is configured by two ways below:
 1. Passing command line arguments.
 2. Creates a configuration file and specifies it as a command line argument.
 
+## How one can run frugalos with a configuration file
+
+```console
+$ frugalos --config-file /path/to/file start
+```
 
 ## How configuration values are determined
 
@@ -20,14 +26,6 @@ FrugalOS can read a YAML file as a configuration file and the format of a config
 
 The symbol `.` between strings means that keys are nested. See https://yaml.org/type/index.html if you are not familiar with YAML types.
 
-
-### Custom type definitions
-
-For convenience, we introduces some custome types not defined in the YAML specification.
-
-* `duration`(map) - a span of time.
-    * `secs`(int) seconds part of a duration
-    * `nanos`(int) nanoseconds part of a duration
 
 ### A list of configuration values
 
@@ -55,7 +53,7 @@ The total number of threads used in FrugalOS.
 
 The rate of sampling jaeger. For example, `0.1` means 10% of all metrics. 
 
-#### `frugalos.daemon.stop_waiting_time`(duration)
+#### `frugalos.daemon.stop_waiting_time_millis`(int)
 
 How long to wait after receiving a stop request.
 
@@ -67,15 +65,66 @@ The bind address for a HTTP server.
 
 The bind address for a RPC server.
 
-#### `frugalos.rpc_server.tcp_connect_timeout`(duration)
+#### `frugalos.rpc_server.tcp_connect_timeout_millis`(int)
 
 How long to wait on connecting to a peer before aborting the attempt.
 
-#### `frugalos.rpc_server.tcp_write_timeout`(duration)
+#### `frugalos.rpc_server.tcp_write_timeout_millis`(int)
 
 How long to wait on writing data to a peer before aborting the attempt.
 
-#### `frugalos.segment.mds_client.put_content_timeout`(int)
+#### `commit_timeout_threshold`(int)
+
+How long to wait after a commit operation before electing a new leader. The actual waiting time is
+calculated by the following formula:
+
+```
+commit_timeout_threshold * node_polling_interval_millis
+```
+
+#### `large_proposal_queue_threshold`(int)
+
+The max length of a proposal queue. Re-election of a leader begins if the length of a proposal queue
+becomes longer than `large_proposal_queue_threshold`.
+
+#### `large_leader_waiting_queue_threshold`(int)
+
+The max length of a leader waiting request queue. Re-election of a leader begins if the length becomes
+longer than `large_leader_waiting_queue_threshold`.
+
+#### `leader_waiting_timeout_threshold`(int)
+
+How long to wait before aborting waiting requests and electing a new leader. The actual waiting time
+is calculated by the following formula:
+
+```
+leader_waiting_timeout_threshold * node_polling_interval_millis
+```
+
+#### `node_polling_interval_millis`(int)
+
+The interval how often a `frugalos_mds` node runs periodic tasks.
+
+#### `reelection_threshold`(int)
+
+The max number of polling counts before electing a new leader. The actual waiting time is calculated
+by the following formula:
+
+```
+reelection_threshold * node_polling_interval_millis
+```
+
+#### `snapshot_threshold_min`(int)
+
+The lower bound of taking a node snapshot. A `frugalos_mds` node chooses an actual `snapshot_threshold`
+between `snapshot_threshold_min <= N <= snapshot_threshold_max`.
+
+#### `snapshot_threshold_max`(int)
+
+The upper bound of taking a node snapshot. A `frugalos_mds` node chooses an actual `snapshot_threshold`
+between `snapshot_threshold_min <= N <= snapshot_threshold_max`.
+
+#### `frugalos.segment.mds_client.put_content_timeout_secs`(int)
 
 TBD
 
@@ -84,27 +133,32 @@ TBD
 ```yaml
 ---
 frugalos:
-  data_dir: ""
+  data_dir: "/tmp/srv1"
   log_file: ~
-  loglevel: critical
+  loglevel: debug
   max_concurrent_logs: 30
   daemon:
     executor_threads: 3
     sampling_rate: 0.1
-    stop_waiting_time:
-      secs: 5
-      nanos: 0
+    stop_waiting_time_millis: 60000
   http_server:
     bind_addr: "127.0.0.1:2222"
   rpc_server:
     bind_addr: "127.0.0.1:3333"
-    tcp_connect_timeout:
-      secs: 8
-      nanos: 0
-    tcp_write_timeout:
-      secs: 10
-      nanos: 0
+    tcp_connect_timeout_millis: 2000
+    tcp_write_timeout_millis: 2000
+  mds:
+    commit_timeout_threshold: 20
+    large_proposal_queue_threshold: 250
+    large_leader_waiting_queue_threshold: 400
+    leader_waiting_timeout_threshold: 12
+    node_polling_interval_millis: 200
+    reelection_threshold: 48
+    snapshot_threshold_min: 100
+    snapshot_threshold_max: 200
   segment:
+    dispersed_client:
+      get_timeout_millis: 4000
     mds_client:
-      put_content_timeout: 32
+      put_content_timeout_secs: 50
 ```
