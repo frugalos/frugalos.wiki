@@ -139,7 +139,7 @@ frugalos:
     stop_waiting_time_millis: 60000
   http_server:
     bind_addr: "127.0.0.1:2222"
-  rpc_server:
+  rpc_client:
     tcp_connect_timeout_millis: 2000
     tcp_write_timeout_millis: 2000
   mds:
