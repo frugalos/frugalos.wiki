@@ -61,11 +61,11 @@ How long to wait after receiving a stop request.
 
 The bind address for a HTTP server.
 
-#### `frugalos.rpc_server.tcp_connect_timeout_millis`(int)
+#### `frugalos.rpc_client.tcp_connect_timeout_millis`(int)
 
 How long to wait on connecting to a peer before aborting the attempt.
 
-#### `frugalos.rpc_server.tcp_write_timeout_millis`(int)
+#### `frugalos.rpc_client.tcp_write_timeout_millis`(int)
 
 How long to wait on writing data to a peer before aborting the attempt.
 
