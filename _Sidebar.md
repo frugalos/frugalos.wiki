@@ -4,6 +4,7 @@ Contents:
 - [[Terminology]]
 - [[Configuration]]
 - [[REST API]]
+- [[Installation Prerequisites]]
 - [[Developer's Guide]]
   - [[Setups Local Frugalos Cluster]]
   - [[Setups Vagrant]]
