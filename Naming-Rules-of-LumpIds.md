@@ -8,15 +8,15 @@ The layout of a LumpId is as follows (`Name:Size` means the field `Name` is `Siz
 Note that cannyls is agnostic on this layout: this format is frugalos-specific.
 
 ## Namespace = 0: Raftlog
-In this case, Index represents a [LogIndex](https://github.com/frugalos/raftlog/blob/0.5.0/src/log/mod.rs#L279).
-
 The following constants are listed in https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_raft/src/node.rs#L12-L15.
 - Type = 0: ballot
   - Index is always 0
 - Type = 1: log_entry
+  - Index represents a [LogIndex](https://github.com/frugalos/raftlog/blob/0.5.0/src/log/mod.rs#L279).
 - Type = 2: log_prefix_index
   - Index is always 0
 - Type = 3: log_prefix
+  - Index is a mere `u64`. (TODO write the meaning)
 ## Namespace = 1: object
 In this case, Index represents an [ObjectVersion](https://github.com/frugalos/libfrugalos/blob/0.2.1/src/entity/object.rs#L13).
 
