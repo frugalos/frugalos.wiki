@@ -22,10 +22,10 @@ In this case, Index represents an [ObjectVersion](https://github.com/frugalos/li
 
 Type is always 0.
 
+Refer to https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_segment/src/config.rs#L31-L40 for more information.
+
 ## Namespace = 2: ??? (TODO writing)
 ???
 
-## Namespace = 3: ??? (TODO writing)
-https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_config/src/config.rs#L12
-
-Please refer to https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_segment/src/config.rs#L31-L40 for more information.
+## Namespace = 3: Special node for config
+Refer to https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_config/src/config.rs#L12.
