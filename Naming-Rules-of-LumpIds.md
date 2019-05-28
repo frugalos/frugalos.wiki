@@ -1,10 +1,25 @@
-A `LumpId` is a 16-byte array.
+A `LumpId` is a 16-byte (128-bit) array that uniquely determines an object in the storage.
 
-The layout of a LumpId is as follows:
+The layout of a LumpId is as follows (`Name:Size` means the field `Name` is `Size`-bit long):
 ```
-|-- 64-bit (8-byte) node_id --|-- 64-bit (8-byte) object_version --|
+| Namespace:8 | LocalNodeId:48 | Type:8 | Index:64 |
 ```
 
 Note that cannyls is agnostic on this layout: this format is frugalos-specific.
 
-Reference: https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_segment/src/config.rs#L31-L40
+## Namespace = 0: Raftlog
+In this case, Index represents a [LogIndex](https://github.com/frugalos/raftlog/blob/0.5.0/src/log/mod.rs#L279).
+
+The following constants are listed in https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_raft/src/node.rs#L12-L15.
+- Type = 0: ballot
+  - Index is always 0
+- Type = 1: log_entry
+- Type = 2: log_prefix_index
+  - Index is always 0
+- Type = 3: log_prefix
+## Namespace = 1: object
+In this case, Index represents an [ObjectVersion](https://github.com/frugalos/libfrugalos/blob/0.2.1/src/entity/object.rs#L13).
+
+Type: ??? (TODO writing)
+
+Please refer to https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_segment/src/config.rs#L31-L40 for more information.
