@@ -20,6 +20,12 @@ The following constants are listed in https://github.com/frugalos/frugalos/blob/
 ## Namespace = 1: object
 In this case, Index represents an [ObjectVersion](https://github.com/frugalos/libfrugalos/blob/0.2.1/src/entity/object.rs#L13).
 
-Type: ??? (TODO writing)
+Type is always 0.
+
+## Namespace = 2: ??? (TODO writing)
+???
+
+## Namespace = 3: ??? (TODO writing)
+https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_config/src/config.rs#L12
 
 Please refer to https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_segment/src/config.rs#L31-L40 for more information.
