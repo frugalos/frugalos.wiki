@@ -124,7 +124,7 @@ between `snapshot_threshold_min <= N <= snapshot_threshold_max`.
 
 TBD
 
-#### `frugalos.segment.mds_client.get_request_policy.type`(`conservative` or `speculative`)
+#### `frugalos.segment.mds_client.get_request_policy.type`(`'conservative'` or `'speculative'`)
 
 Defines the strategy how frugalos sends requests to MDS(metadata service).
 
