@@ -124,6 +124,26 @@ between `snapshot_threshold_min <= N <= snapshot_threshold_max`.
 
 TBD
 
+#### `frugalos.segment.mds_client.get_request_policy.type`(`conservative` or `speculative`)
+
+Defines the strategy how frugalos sends requests to MDS(metadata service).
+
+A request will never time out if you set this value to `conservative`.
+
+A request will time out after it consumes a fixed time(defined by configurations) if you set this value to `speculative`.
+
+#### `frugalos.segment.mds_client.head_request_policy.type`(`'conservative'` or `'speculative'`)
+
+See `get_request_policy` for more details.
+
+#### `frugalos.segment.mds_client.get_request_policy.timeout_millis`(int)
+
+Request time-out time in milliseconds. Timeout value increases exponentially after each timeout. This configuration affects to the behavior only when you set `get_request_policy.type` to `speculative`.
+
+#### `frugalos.segment.mds_client.head_request_policy.timeout_millis`(int)
+
+See `get_request_policy.timeout_millis` for more details.
+
 ## Example
 
 ```yaml
@@ -156,4 +176,7 @@ frugalos:
       get_timeout_millis: 4000
     mds_client:
       put_content_timeout_secs: 50
+      get_request_policy:
+        type: 'speculative'
+        timeout_millis: 200
 ```
