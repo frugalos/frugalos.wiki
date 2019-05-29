@@ -6,10 +6,10 @@ frugalos プロセスは以下の方法で作成する。
 
 
 ```console
-$ /tmp/frugalos create --id srv1 --data-dir /tmp/cluster1/srv1 --addr 0.0.0.0:3200 | tee /tmp/cluster1/srv1/frugalos.log
-$ /tmp/frugalos start --data-dir /tmp/cluster1/srv1 --http-server-bind-addr 0.0.0.0:3100 | tee /tmp/cluster1/srv1/frugalos.log
-$ /tmp/frugalos join --id srv2 --data-dir /tmp/cluster1/srv2 --addr 0.0.0.0:3201 --contact-server 0.0.0.0:3200 | tee /tmp/cluster1/srv2/frugalos.log
-$ /tmp/frugalos join --id srv3 --data-dir /tmp/cluster1/srv3 --addr 0.0.0.0:3202 --contact-server 0.0.0.0:3200 | tee /tmp/cluster1/srv3/frugalos.log
+$ ./target/debug/frugalos create --id srv1 --data-dir /tmp/cluster1/srv1 --addr 0.0.0.0:3200 | tee /tmp/cluster1/srv1/frugalos.log
+$ ./target/debug/frugalos start --data-dir /tmp/cluster1/srv1 --http-server-bind-addr 0.0.0.0:3100 | tee /tmp/cluster1/srv1/frugalos.log
+$ ./target/debug/frugalos join --id srv2 --data-dir /tmp/cluster1/srv2 --addr 0.0.0.0:3201 --contact-server 0.0.0.0:3200 | tee /tmp/cluster1/srv2/frugalos.log
+$ ./target/debug/frugalos join --id srv3 --data-dir /tmp/cluster1/srv3 --addr 0.0.0.0:3202 --contact-server 0.0.0.0:3200 | tee /tmp/cluster1/srv3/frugalos.log
 ```
     
     
@@ -52,9 +52,9 @@ frugalos:
 2. 以下のコマンドで frugalos クラスタを起動する
 
 ```console
-$ /tmp/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv1 --http-server-bind-addr 0.0.0.0:3100 | tee /tmp/cluster1/srv1/frugalos.log
-$ /tmp/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv2 --http-server-bind-addr 0.0.0.0:3101 | tee /tmp/cluster1/srv2/frugalos.log
-$ /tmp/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv3 --http-server-bind-addr 0.0.0.0:3102 | tee /tmp/cluster1/srv3/frugalos.log
+$ ./target/debug/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv1 --http-server-bind-addr 0.0.0.0:3100 | tee /tmp/cluster1/srv1/frugalos.log
+$ ./target/debug/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv2 --http-server-bind-addr 0.0.0.0:3101 | tee /tmp/cluster1/srv2/frugalos.log
+$ ./target/debug/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv3 --http-server-bind-addr 0.0.0.0:3102 | tee /tmp/cluster1/srv3/frugalos.log
 ```
 
 
