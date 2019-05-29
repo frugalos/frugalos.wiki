@@ -11,6 +11,7 @@ Contents:
   - [[Generating REST API Documents]]
   - [[Publish a new release]]
   - [[Publish to Docker Hub]]
+  - [[Verify the latency of HTTP requests]]
 - [[Internal Specifications]]
   - [[Naming Rules of LumpIds]]
   - [[Naming Rules of Remote Procedure Ids]]
