@@ -128,7 +128,7 @@ TBD
 
 Defines the strategy how frugalos sends requests to MDS(metadata service).
 
-A request will never time out if you set this value to `conservative`.
+A request will never time out if you set this value to `conservative`. This is the default value.
 
 A request will time out after it consumes a fixed time(defined by configurations) if you set this value to `speculative`.
 
