@@ -25,7 +25,7 @@ $ curl -X PUT -d '{"dispersed": {"id": "test", "device":"root", "tolerable_fault
 ```
 
 
-### 起動時の検証
+### GET の起動時の検証
 
 以下の手順を実行する。
 
@@ -84,3 +84,59 @@ $ hb run -i /tmp/req.json | hb summary
 ```
 
 レイテンシの最大値が 1 秒以下であれば OK。
+
+
+### GET の停止時の検証
+
+以下の手順を実行する。
+
+
+1. 以下の設定ファイルを作る。
+
+ファイルのパスは任意。
+
+```yaml
+frugalos:
+  daemon:
+    sampling_rate: 1.00
+    stop_waiting_time_millis: 5000
+```
+
+2. 以下のコマンドで frugalos クラスタを起動する
+
+```console
+$ ./target/debug/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv1 --http-server-bind-addr 0.0.0.0:3100 | tee /tmp/cluster1/srv1/frugalos.log
+$ ./target/debug/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv2 --http-server-bind-addr 0.0.0.0:3101 | tee /tmp/cluster1/srv2/frugalos.log
+$ ./target/debug/frugalos --config-file /tmp/frugalos.yml start --data-dir /tmp/cluster1/srv3 --http-server-bind-addr 0.0.0.0:3102 | tee /tmp/cluster1/srv3/frugalos.log
+```
+
+
+3. 以下のコマンドでオブジェクトを PUT する。
+
+PUT に失敗した場合はすべて 200/201 が返ってくるまで何度かやる。
+
+```console
+$ jo -a `for n in $(seq 1 1000); do jo method=PUT content=1024 url=http://0.0.0.0:3100/v1/buckets/test/objects/$n; done` > /tmp/req.json
+$ hb run -i /tmp/req.json | hb summary
+```
+
+
+4. 以下のコマンドで GET 用のリクエストを生成する。
+
+```console
+$ jo -a `for n in $(seq 1 1000); do jo method=GET content=1024 url=http://0.0.0.0:3100/v1/buckets/test/objects/$n; done` > /tmp/req.json
+```
+
+5. 以下のコマンドを実行する
+
+```console
+$ hb run -i /tmp/req.json | hb summary
+```
+
+6. 5 と同時に frugalos プロセス(port 3101) を以下のコマンドで停止する
+
+```console
+$ ./target/debug/frugalos stop --rpc-addr 0.0.0.0:3201
+```
+
+`hb` の結果でレイテンシの最大値が 1 秒以下であれば OK。 HTTP status code 500 が出てしまうのは避けられないため、数十個程度なら無視して良い。
