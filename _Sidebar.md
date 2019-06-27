@@ -15,3 +15,4 @@ Contents:
 - [[Internal Specifications]]
   - [[Naming Rules of LumpIds]]
   - [[Naming Rules of Remote Procedure Ids]]
+  - [[Erasure Coding]]
