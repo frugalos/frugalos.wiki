@@ -11,6 +11,7 @@ Contents:
   - [[Generating REST API Documents]]
   - [[Publish a new release]]
   - [[Publish to Docker Hub]]
+  - [[Build a binary with Docker]]
   - [[Verify the latency of HTTP requests]]
 - [[Internal Specifications]]
   - [[Naming Rules of LumpIds]]
