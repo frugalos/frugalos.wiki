@@ -5,6 +5,7 @@
 1. Merge `bump-x.y.z` to `develop`.
 1. Delete `bump-x.y.z`.
 1. Put tag `x.y.z` to current `master`.
+1. Perform `cargo publish` on `x.y.z`.
 
 # Old instructions (<= 0.13.1)
 The following instructions took place until frugalos 0.13.1.
