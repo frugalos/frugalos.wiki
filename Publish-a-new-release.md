@@ -1,4 +1,15 @@
 ## Instructions
+1. Create a branch, diverging from current `develop`. Its typical name is `bump-x.y.z`.
+1. Create a pull request from branch `bump-x.y.z`.
+1. Merge `bump-x.y.z` to `master`.
+1. Merge `bump-x.y.z` to `develop`.
+1. Delete `bump-x.y.z`.
+1. Put tag `x.y.z` to current `master`.
+
+# Old instructions (<= 0.13.1)
+The following instructions took place until frugalos 0.13.1.
+
+## Instructions
 
 1. Edit files.
 2. Commit your changes to git.
