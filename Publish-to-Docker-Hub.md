@@ -1,4 +1,4 @@
-Note: This process requires Docker 17.05 as it uses a [multistage build](https://docs.docker.com/develop/develop-images/multistage-build/).
+Note: This process requires Docker >=17.05 as it uses a [multistage build](https://docs.docker.com/develop/develop-images/multistage-build/).
 
 You can publish `frugalos` images to Docker Hub by the following commands:
 ```console
