@@ -10,7 +10,7 @@ where `b,s,m` denote a hex-digit (4 bits), `ip` denotes an IP address, and `port
 |bbbbbb (24-bit)| bucket_no|
 |ssss (16-bit)| segment_no|
 |mm (8-bit)| member_no. This node is the mm-th member of ssss-th segment of bbbbbb-th bucket. In range [0, k + m).|
-|d (32-bit)| device_no|
+|d (32-bit)| device_no. This number is not included in a LumpId.|
 
 ## Reference
 
