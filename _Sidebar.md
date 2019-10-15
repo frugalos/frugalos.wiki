@@ -16,4 +16,5 @@ Contents:
 - [[Internal Specifications]]
   - [[Naming Rules of LumpIds]]
   - [[Naming Rules of Remote Procedure Ids]]
+  - [[Naming-Rules-of-`NodeId`s]]
   - [[Erasure Coding]]
