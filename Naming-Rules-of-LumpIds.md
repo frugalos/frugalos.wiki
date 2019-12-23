@@ -18,7 +18,8 @@ The following constants are listed in https://github.com/frugalos/frugalos/blob/
   - Index is always 0
   - Used in [frugalos_raft::storage::log_prefix::load::LoadLogPrefixIndex](https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_raft/src/storage/log_prefix/load.rs#L79-L123)
 - Type = 3: log_prefix
-  - Index is a mere `u64`. Probably the ID of a snapshot.
+  - Index is a mere `u64`, the ID of a snapshot.
+  - Snapshots are serialized into byte sequences, split into `max_lump_data_size()`-byte-long chunks, and stored using consecutive `Index`es.
   - Used in [frugalos_raft::storage::log_prefix::load::LoadLogPrefixBytes](https://github.com/frugalos/frugalos/blob/0.11.0/frugalos_raft/src/storage/log_prefix/load.rs#L125-L192)
 ## Namespace = 1: object
 In this case, Index represents an [ObjectVersion](https://github.com/frugalos/libfrugalos/blob/0.2.1/src/entity/object.rs#L13).
