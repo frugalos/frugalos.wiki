@@ -120,6 +120,18 @@ between `snapshot_threshold_min <= N <= snapshot_threshold_max`.
 The upper bound of taking a node snapshot. A `frugalos_mds` node chooses an actual `snapshot_threshold`
 between `snapshot_threshold_min <= N <= snapshot_threshold_max`.
 
+#### `frugalos.mds.log_leader_absence`(bool)
+
+Outputs logs if `log_leader_absence` is true and a MDS node doesn't know a leader node. The logs are periodically generated according to `frugalos.mds.log_leader_absence_threshold`.
+
+#### `frugalos.mds.log_leader_absence_threshold`(int)
+
+How long to wait before logging leader absence in MDS. The actual waiting time is calculated by the following formula:
+
+```
+log_leader_absence_threshold * node_polling_interval_millis
+```
+
 #### `frugalos.segment.mds_client.put_content_timeout_secs`(int)
 
 TBD
@@ -171,6 +183,8 @@ frugalos:
     reelection_threshold: 48
     snapshot_threshold_min: 100
     snapshot_threshold_max: 200
+    log_leader_absence: true
+    log_leader_absence_threshold: 100
   segment:
     dispersed_client:
       get_timeout_millis: 4000
