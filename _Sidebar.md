@@ -18,3 +18,4 @@ Contents:
   - [[Naming Rules of Remote Procedure Ids]]
   - [[Naming Rules of &#96;NodeId&#96;s]]
   - [[Erasure Coding]]
+- [[ Object Consistency ]]
