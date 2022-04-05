@@ -26,12 +26,12 @@ See https://docs.docker.com/docker-for-mac/install/.
 
 ## macOS
 
-`tmux` is required for debug. `jq` and `jo` are reqreuid for integration tests.
+`tmux` is required for debug. `jq` and `jo` are required for integration tests.
 
 
 ```bash
 brew install vagrant
-brew install autoconf automake
+brew install autoconf automake libtool
 brew install tmux jq jo
 cargo install hb
 ```
